@@ -1,0 +1,123 @@
+{
+  "name": "NordPassCCF",
+  "apiVersion": "2022-09-01-preview",
+  "type": "Microsoft.SecurityInsights/dataConnectorDefinitions",
+  "location": "{{location}}",
+  "kind": "Customizable",
+  "properties": {
+    "connectorUiConfig": {
+      "id": "NordPassCCF",
+      "title": "NordPass (Serverless)",
+      "publisher": "NordPass",
+      "descriptionMarkdown": "Integrating NordPass with Microsoft Sentinel SIEM via the API will allow you to automatically transfer Activity Log data from NordPass to Microsoft Sentinel and get real-time insights, such as item activity, all login attempts, and security notifications.\n\n[How to migrate from the Azure Function connector (solution 3.x)](https://support.nordpass.com/hc/en-us/articles/31972037289873-How-to-integrate-NordPass-with-Microsoft-Sentinel)",
+      "graphQueriesTableName": "NordPassActivityLogs_CL",
+      "graphQueries": [
+        {
+          "metricName": "Total events received",
+          "legend": "NordPass activity logs",
+          "baseQuery": "{{graphQueriesTableName}}"
+        }
+      ],
+      "sampleQueries": [
+        {
+          "description": "Latest NordPass events",
+          "query": "{{graphQueriesTableName}}\n| order by TimeGenerated desc\n| take 10"
+        },
+        {
+          "description": "Events by category, type and action (last 24h)",
+          "query": "{{graphQueriesTableName}}\n| where TimeGenerated > ago(1d)\n| summarize count() by category, event_type, action"
+        },
+        {
+          "description": "Failed logins with source IP",
+          "query": "{{graphQueriesTableName}}\n| where event_type == \"login\" and action == \"user_login_failed\"\n| project TimeGenerated, user_email, ip_address, client_type, device, metadata"
+        }
+      ],
+      "dataTypes": [
+        {
+          "name": "{{graphQueriesTableName}}",
+          "lastDataReceivedQuery": "{{graphQueriesTableName}}\n | summarize Time = max(TimeGenerated)\n | where isnotempty(Time)"
+        }
+      ],
+      "connectivityCriteria": [
+        {
+          "type": "HasDataConnectors"
+        }
+      ],
+      "availability": {
+        "isPreview": false
+      },
+      "permissions": {
+        "resourceProvider": [
+          {
+            "provider": "Microsoft.OperationalInsights/workspaces",
+            "permissionsDisplayText": "Read and Write permissions are required.",
+            "providerDisplayName": "Workspace",
+            "scope": "Workspace",
+            "requiredPermissions": {
+              "write": true,
+              "read": true,
+              "delete": true
+            }
+          }
+        ],
+        "customs": [
+          {
+            "name": "NordPass Activities API token",
+            "description": "For detailed instructions, read [How to manage NordPass tokens](https://support.nordpass.com/hc/en-us/articles/31972037289873-How-to-integrate-NordPass-with-Microsoft-Sentinel)."
+          }
+        ]
+      },
+      "instructionSteps": [
+        {
+          "title": "Step 1 - Create a NordPass API token",
+          "description": "In the NordPass Admin Panel, go to **Integrations > Events reporting**, and create a token for Microsoft Sentinel."
+        },
+        {
+          "title": "Step 2 - Enter your token's data",
+          "description": "Select your data region and enter your API token to connect.",
+          "instructions": [
+            {
+              "type": "Dropdown",
+              "parameters": {
+                "label": "API region",
+                "placeholder": "Select a region",
+                "name": "BaseUrl",
+                "required": true,
+                "isMultiSelect": false,
+                "options": [
+                  {
+                    "key": "https://api-activities.us.nordpass.com",
+                    "text": "US"
+                  },
+                  {
+                    "key": "https://api-activities.eu.nordpass.com",
+                    "text": "EU"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "Textbox",
+              "parameters": {
+                "label": "Events reporting API token",
+                "placeholder": "Enter your token",
+                "type": "password",
+                "name": "ApiToken",
+                "validations": {
+                  "required": true
+                }
+              }
+            },
+            {
+              "type": "ConnectionToggleButton",
+              "parameters": {
+                "connectLabel": "connect",
+                "name": "connect"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

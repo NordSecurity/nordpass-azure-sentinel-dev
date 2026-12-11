@@ -1,18 +1,18 @@
 id: 283d7506-f3c6-419a-ae9c-d9afe6a15d6d
 name: NordPass - Invitation declined
-version: 1.1.0
+version: 2.0.0
 kind: Scheduled
 displayName: Invitation declined
 description: This will alert you when the user declines the invite to the NordPass organization.
 severity: Low
 query: |
-  NordPassActivities
+  NordPassActivityLogs_CL
   | where event_type == "invites" and action == "user_invite_declined"
   | extend TargetEmail = user_email
 requiredDataConnectors:
-  - connectorId: NordPass
+  - connectorId: NordPassCCF
     dataTypes:
-      - NordPassEventLogs_CL
+      - NordPassActivityLogs_CL
 queryFrequency: 1h
 queryPeriod: 1h
 triggerOperator: gt

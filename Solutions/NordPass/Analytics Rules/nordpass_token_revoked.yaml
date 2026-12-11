@@ -1,18 +1,18 @@
 id: 800314a6-759a-4575-93e2-1e080b1d33f9
 name: NordPass - Activity token revoked
 kind: Scheduled
-version: 1.1.0
+version: 2.0.0
 displayName: Activity token revoked
 description: This will alert you when the event reporting token is revoked, posing the risk of active integration being blocked.
 severity: Medium
 query: |
-  NordPassActivities
+  NordPassActivityLogs_CL
   | where event_type == "integrations" and action == "activities_token_revoked"
   | extend TargetEmail = user_email
 requiredDataConnectors:
-  - connectorId: NordPass
+  - connectorId: NordPassCCF
     dataTypes:
-      - NordPassEventLogs_CL
+      - NordPassActivityLogs_CL
 queryFrequency: 1h
 queryPeriod: 1h
 triggerOperator: gt

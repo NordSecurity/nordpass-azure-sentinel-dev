@@ -1,0 +1,57 @@
+[
+  {
+    "name": "NordPassCCF",
+    "apiVersion": "2023-02-01-preview",
+    "type": "Microsoft.SecurityInsights/dataConnectors",
+    "location": "{{location}}",
+    "kind": "RestApiPoller",
+    "properties": {
+      "connectorDefinitionName": "NordPassCCF",
+      "dataType": "NordPassActivityLogs_CL",
+      "dcrConfig": {
+        "dataCollectionEndpoint": "{{dataCollectionEndpoint}}",
+        "dataCollectionRuleImmutableId": "{{dataCollectionRuleImmutableId}}",
+        "streamName": "Custom-NordPassActivitiesV2"
+      },
+      "auth": {
+        "type": "APIKey",
+        "ApiKey": "{{ApiToken}}",
+        "ApiKeyName": "Authorization",
+        "ApiKeyIdentifier": ""
+      },
+      "request": {
+        "apiEndpoint": "[[if(equals(toLower(string(first(parameters('BaseUrl')))), 'eu'), 'https://api-activities.eu.nordpass.com/v2/activities/query', if(equals(toLower(string(first(parameters('BaseUrl')))), 'us'), 'https://api-activities.us.nordpass.com/v2/activities/query', format('{0}/v2/activities/query', string(first(parameters('BaseUrl'))))))]",
+        "httpMethod": "POST",
+        "queryWindowInMin": 1,
+        "queryWindowDelayInMin": 1,
+        "queryTimeFormat": "UnixTimestamp",
+        "rateLimitQps": 2,
+        "paginatedCallsPerSecond": 2,
+        "retryCount": 3,
+        "timeoutInSeconds": 60,
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "User-Agent": "NordPass-Sentinel-CCF/4.0",
+          "X-Source": "MSSentinelCCF",
+          "X-Version": "4.0.0"
+        },
+        "isPostPayloadJson": true,
+        "queryParametersTemplate": "{\"inserted_at_from\": {_QueryWindowStartTime}, \"inserted_at_before\": {_QueryWindowEndTime}, \"per_page\": 100}"
+      },
+      "response": {
+        "format": "json",
+        "eventsJsonPaths": [
+          "$.data"
+        ]
+      },
+      "paging": {
+        "pagingType": "NextPageToken",
+        "nextPageTokenJsonPath": "$.pagination.next_cursor",
+        "nextPageParaName": "cursor",
+        "pagingInfoPlacement": "RequestBody"
+      },
+      "isActive": true
+    }
+  }
+]

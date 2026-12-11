@@ -1,0 +1,79 @@
+[
+  {
+    "name": "NordPassActivityLogs_CL",
+    "apiVersion": "2021-03-01-privatepreview",
+    "type": "Microsoft.OperationalInsights/workspaces/tables",
+    "location": "{{location}}",
+    "properties": {
+      "schema": {
+        "name": "NordPassActivityLogs_CL",
+        "columns": [
+          {
+            "name": "TimeGenerated",
+            "type": "datetime"
+          },
+          {
+            "name": "action",
+            "type": "string"
+          },
+          {
+            "name": "event_type",
+            "type": "string"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "client_type",
+            "type": "string"
+          },
+          {
+            "name": "mode",
+            "type": "string"
+          },
+          {
+            "name": "timestamp",
+            "type": "long"
+          },
+          {
+            "name": "inserted_at",
+            "type": "long"
+          },
+          {
+            "name": "organization_uuid",
+            "type": "string"
+          },
+          {
+            "name": "initiator",
+            "type": "string"
+          },
+          {
+            "name": "user_uuid",
+            "type": "string"
+          },
+          {
+            "name": "user_email",
+            "type": "string"
+          },
+          {
+            "name": "ip_address",
+            "type": "string"
+          },
+          {
+            "name": "device",
+            "type": "dynamic"
+          },
+          {
+            "name": "application",
+            "type": "dynamic"
+          },
+          {
+            "name": "metadata",
+            "type": "dynamic"
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,85 @@
+[
+  {
+    "name": "NordPassDCR",
+    "apiVersion": "2021-09-01-preview",
+    "type": "Microsoft.Insights/dataCollectionRules",
+    "location": "{{location}}",
+    "properties": {
+      "dataCollectionEndpointId": "{{dataCollectionEndpointId}}",
+      "streamDeclarations": {
+        "Custom-NordPassActivitiesV2": {
+          "columns": [
+            {
+              "name": "category",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "client_type",
+              "type": "string"
+            },
+            {
+              "name": "created_at",
+              "type": "long"
+            },
+            {
+              "name": "inserted_at",
+              "type": "long"
+            },
+            {
+              "name": "organization_uuid",
+              "type": "string"
+            },
+            {
+              "name": "initiator",
+              "type": "dynamic"
+            },
+            {
+              "name": "mode",
+              "type": "string"
+            },
+            {
+              "name": "device",
+              "type": "dynamic"
+            },
+            {
+              "name": "application",
+              "type": "dynamic"
+            },
+            {
+              "name": "metadata",
+              "type": "dynamic"
+            }
+          ]
+        }
+      },
+      "destinations": {
+        "logAnalytics": [
+          {
+            "workspaceResourceId": "{{workspaceResourceId}}",
+            "name": "clv2ws1"
+          }
+        ]
+      },
+      "dataFlows": [
+        {
+          "streams": [
+            "Custom-NordPassActivitiesV2"
+          ],
+          "destinations": [
+            "clv2ws1"
+          ],
+          "transformKql": "source\n| extend init = parse_json(initiator), dev = parse_json(device), meta = parse_json(metadata)\n| extend msp_uuid = tostring(meta.msp.user_uuid), msp_email = tostring(meta.msp.user_email)\n| project TimeGenerated = now(), action, event_type = ['type'], category, client_type, mode, timestamp = created_at, inserted_at, organization_uuid, initiator = tostring(init.type), user_uuid = iif(isnotempty(msp_uuid), msp_uuid, tostring(init.uuid)), user_email = iif(isnotempty(msp_email), msp_email, tostring(init.email)), ip_address = tostring(dev.ip_address), device, application, metadata",
+          "outputStream": "Custom-NordPassActivityLogs_CL"
+        }
+      ]
+    }
+  }
+]

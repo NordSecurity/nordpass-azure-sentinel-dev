@@ -4,10 +4,8 @@
   "Logo": "<img src=\"https://raw.githubusercontent.com/Azure/Azure-Sentinel/master/Logos/NordPass.svg\" width=\"75px\" height=\"75px\">",
   "Description": "NordPass for Microsoft Sentinel enables you to automatically transfer Activity Log data from NordPass to Microsoft Sentinel and get real-time insights such as item activity, all login attempts, and security notifications. This allows you to stay informed by setting any needed alerts by your organization to monitor these security events.",
   "Data Connectors": [
+    "Data Connectors/NordPassCCF/NordPassCCF_ConnectorDefinition.json",
     "Data Connectors/NordPass_API_FunctionApp.json"
-  ],
-  "Parsers": [
-    "Parsers/NordPassActivities.yaml"
   ],
   "Analytic Rules": [
     "Analytics Rules/nordpass_domain_data_detected_in_breach.yaml",
@@ -21,7 +19,7 @@
     "Analytics Rules/nordpass_vault_exported.yaml"
   ],
   "BasePath": "C:\\GitHub\\Azure-Sentinel\\Solutions\\NordPass",
-  "Version": "3.1.0",
+  "Version": "4.0.0",
   "Metadata": "SolutionMetadata.json",
   "TemplateSpec": true,
   "Is1PConnector": false
