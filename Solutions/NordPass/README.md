@@ -38,9 +38,30 @@ Fill in the form as for button 1.
 API URL: `https://api-activities.<eu|us>.nordpass.com/v2/activities/query` (full path). Then create the 9 rules from
 their templates (**Analytics** > **Rule templates**).
 
+## 3. Baseline for the upgrade test: solution 3.0.1 (API v1)
+
+Use only for the scenario "upgrade from 3.0.x", in a separate workspace. Both buttons are pinned to Microsoft's
+repository at commit `641414f0f7` (release 3.0.1), so they always install solution 3.0.1 and the
+3.0.1 Function. Don't use the *Deploy to Azure* button on the connector page: it always installs the latest
+Function from `master` (3.1.0, API v2).
+
+**a. Solution 3.0.1** (connector page, 9 rule templates, workbook):
+
+[![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2F641414f0f786c0990a33c8052c89245af7a72895%2FSolutions%2FNordPass%2FPackage%2FmainTemplate.json)
+
+Fill in the form as for button 1.
+
+**b. Azure Function connector 3.0.1:**
+
+[![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FNordSecurity%2Fnordpass-azure-sentinel-dev%2Frefs%2Fheads%2Ftest-4.0.0%2FSolutions%2FNordPass%2FBaseline%2Fazuredeploy_function_3.0.1.json)
+
+API URL: `https://api-activities.<eu|us>.nordpass.com/activities/query` (v1, full path). Then create the rules from
+their templates (**Analytics** > **Rule templates**). Afterwards install 4.0.0 (button 1) into the **same** workspace.
+
 ## Notes
 
 - Analytic rules install as **templates**: nothing fires until you create a rule from one.
-- Events appear in `NordPassActivityLogs_CL` about 5 minutes after they happen.
-- Known in 4.0.0: about 1 in 60 events is stored twice and can cause a duplicate alert. No import of events from before
-  **Connect**.
+- Events appear in `NordPassActivityLogs_CL` about 2–3 minutes after they happen.
+- No import of events from before **Connect**, and no catch-up of the time while disconnected.
+- To change the token: **Disconnect**, then **Connect** with the new token. Two connections at the same time store
+  every event twice.

@@ -262,7 +262,8 @@
                         {
                           "type": "ConnectionToggleButton",
                           "parameters": {
-                            "connectLabel": "connect",
+                            "connectLabel": "Connect",
+                            "disconnectLabel": "Disconnect",
                             "name": "connect"
                           }
                         }
@@ -591,7 +592,8 @@
                 {
                   "type": "ConnectionToggleButton",
                   "parameters": {
-                    "connectLabel": "connect",
+                    "connectLabel": "Connect",
+                    "disconnectLabel": "Disconnect",
                     "name": "connect"
                   }
                 }
@@ -1089,13 +1091,13 @@
                 ],
                 "entityMappings": [
                   {
+                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
-                        "columnName": "TargetEmail",
-                        "identifier": "MailboxPrimaryAddress"
+                        "identifier": "MailboxPrimaryAddress",
+                        "columnName": "TargetEmail"
                       }
-                    ],
-                    "entityType": "Mailbox"
+                    ]
                   }
                 ],
                 "incidentConfiguration": {
@@ -1194,13 +1196,13 @@
                 ],
                 "entityMappings": [
                   {
+                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
-                        "columnName": "TargetEmail",
-                        "identifier": "MailboxPrimaryAddress"
+                        "identifier": "MailboxPrimaryAddress",
+                        "columnName": "TargetEmail"
                       }
-                    ],
-                    "entityType": "Mailbox"
+                    ]
                   }
                 ],
                 "incidentConfiguration": {
@@ -1301,18 +1303,18 @@
                 ],
                 "entityMappings": [
                   {
+                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
-                        "columnName": "user_email",
-                        "identifier": "MailboxPrimaryAddress"
+                        "identifier": "MailboxPrimaryAddress",
+                        "columnName": "user_email"
                       }
-                    ],
-                    "entityType": "Mailbox"
+                    ]
                   }
                 ],
                 "customDetails": {
-                  "User": "user_email",
-                  "ItemCount": "total_items"
+                  "ItemCount": "total_items",
+                  "User": "user_email"
                 },
                 "incidentConfiguration": {
                   "createIncident": false
@@ -1410,13 +1412,13 @@
                 ],
                 "entityMappings": [
                   {
+                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
-                        "columnName": "TargetEmail",
-                        "identifier": "MailboxPrimaryAddress"
+                        "identifier": "MailboxPrimaryAddress",
+                        "columnName": "TargetEmail"
                       }
-                    ],
-                    "entityType": "Mailbox"
+                    ]
                   }
                 ],
                 "incidentConfiguration": {
@@ -1515,13 +1517,13 @@
                 ],
                 "entityMappings": [
                   {
+                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
-                        "columnName": "TargetEmail",
-                        "identifier": "MailboxPrimaryAddress"
+                        "identifier": "MailboxPrimaryAddress",
+                        "columnName": "TargetEmail"
                       }
-                    ],
-                    "entityType": "Mailbox"
+                    ]
                   }
                 ],
                 "incidentConfiguration": {
@@ -1620,13 +1622,13 @@
                 ],
                 "entityMappings": [
                   {
+                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
-                        "columnName": "TargetEmail",
-                        "identifier": "MailboxPrimaryAddress"
+                        "identifier": "MailboxPrimaryAddress",
+                        "columnName": "TargetEmail"
                       }
-                    ],
-                    "entityType": "Mailbox"
+                    ]
                   }
                 ],
                 "incidentConfiguration": {
@@ -1725,13 +1727,13 @@
                 ],
                 "entityMappings": [
                   {
+                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
-                        "columnName": "TargetEmail",
-                        "identifier": "MailboxPrimaryAddress"
+                        "identifier": "MailboxPrimaryAddress",
+                        "columnName": "TargetEmail"
                       }
-                    ],
-                    "entityType": "Mailbox"
+                    ]
                   }
                 ],
                 "incidentConfiguration": {
@@ -1834,22 +1836,22 @@
                 ],
                 "entityMappings": [
                   {
+                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
-                        "columnName": "TargetEmail",
-                        "identifier": "MailboxPrimaryAddress"
+                        "identifier": "MailboxPrimaryAddress",
+                        "columnName": "TargetEmail"
                       }
-                    ],
-                    "entityType": "Mailbox"
+                    ]
                   },
                   {
+                    "entityType": "IP",
                     "fieldMappings": [
                       {
-                        "columnName": "IPAddress",
-                        "identifier": "Address"
+                        "identifier": "Address",
+                        "columnName": "IPAddress"
                       }
-                    ],
-                    "entityType": "IP"
+                    ]
                   }
                 ],
                 "customDetails": {
@@ -1951,13 +1953,13 @@
                 ],
                 "entityMappings": [
                   {
+                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
-                        "columnName": "TargetEmail",
-                        "identifier": "MailboxPrimaryAddress"
+                        "identifier": "MailboxPrimaryAddress",
+                        "columnName": "TargetEmail"
                       }
-                    ],
-                    "entityType": "Mailbox"
+                    ]
                   }
                 ],
                 "incidentConfiguration": {
