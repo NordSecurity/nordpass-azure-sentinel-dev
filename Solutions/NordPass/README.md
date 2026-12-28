@@ -8,55 +8,39 @@ and is part of the test.
 Requirements: `Owner` on the resource group (the Function App template assigns roles), a Log Analytics workspace with
 Microsoft Sentinel enabled (a **new** one per scenario), a NordPass test organization with an Activities API token.
 
+**Form for every button:** resource group = the workspace's resource group, `Workspace` = the workspace **name**. The
+workspace region is read from the workspace. The baseline buttons also ask for the API region (`eu` / `us`) and the
+token, and build the API URL themselves.
+
 ## 1. Install solution 4.0.0
 
-[![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FNordSecurity%2Fnordpass-azure-sentinel-dev%2Frefs%2Fheads%2Ftest-4.0.0%2FSolutions%2FNordPass%2FPackage%2FmainTemplate.json)
-
-**Fill in the form:** resource group = the workspace's resource group, `Workspace` = the workspace **name**,
-`Workspace-location` = the workspace region as an Azure name (e.g. `northeurope`, see the workspace's *Overview*;
-without it **Connect** fails with `LocationRequired`). Leave the other fields as they are.
+[![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FNordSecurity%2Fnordpass-azure-sentinel-dev%2Frefs%2Fheads%2Ftest-4.0.0%2FSolutions%2FNordPass%2FTestButtons%2Finstall_4.0.0.json)
 
 Same as installing or updating from Content Hub: the *NordPass (Serverless)* and *[Deprecated] NordPass* connectors
 and 9 analytic rule templates (2.0.0). Then open **Data connectors** > **NordPass (Serverless)** > **Open connector
 page**, select the region, enter the token and select **Connect**.
 
-## 2. Baseline for the upgrade test: solution 3.1.0
+## 2. Baseline for the upgrade test: 3.1.0 (API v2)
 
-Use only for the scenario "upgrade from 3.1.0", in a separate workspace. Afterwards install 4.0.0 (button 1) into the
-**same** workspace and follow "Upgrading from version 3.x" in the customer guide.
+Solution 3.1.0 (connector page, parser, 9 rule templates) **and** the Azure Function connector 3.1.0, in one
+deployment. Use only for the scenario "upgrade from 3.1.0", in a separate workspace.
 
-**a. Solution 3.1.0** (connector page, parser, 9 rule templates 1.1.0):
+[![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FNordSecurity%2Fnordpass-azure-sentinel-dev%2Frefs%2Fheads%2Ftest-4.0.0%2FSolutions%2FNordPass%2FTestButtons%2Finstall_3.1.0.json)
 
-[![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FNordSecurity%2Fnordpass-azure-sentinel-dev%2Frefs%2Fheads%2Fstaging%2FSolutions%2FNordPass%2FPackage%2FmainTemplate.json)
+## 3. Baseline for the upgrade test: 3.0.1 (API v1)
 
-Fill in the form as for button 1.
+Solution 3.0.1 (connector page, 9 rule templates, workbook) **and** the Azure Function connector 3.0.1, in one
+deployment. Use only for the scenario "upgrade from 3.0.x", in a separate workspace.
 
-**b. Azure Function connector 3.1.0**, the same button customers use:
+[![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FNordSecurity%2Fnordpass-azure-sentinel-dev%2Frefs%2Fheads%2Ftest-4.0.0%2FSolutions%2FNordPass%2FTestButtons%2Finstall_3.0.1.json)
 
-[![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://aka.ms/sentinel-Nordpass-azuredeploy)
+**After a baseline button:** create the rules from their templates (**Analytics** > **Rule templates**) and check that
+events arrive in `NordPassEventLogs_CL`. Then install 4.0.0 (button 1) into the **same** workspace and follow
+"Upgrading from version 3.x" in the customer guide.
 
-API URL: `https://api-activities.<eu|us>.nordpass.com/v2/activities/query` (full path). Then create the 9 rules from
-their templates (**Analytics** > **Rule templates**).
-
-## 3. Baseline for the upgrade test: solution 3.0.1 (API v1)
-
-Use only for the scenario "upgrade from 3.0.x", in a separate workspace. Both buttons are pinned to Microsoft's
-repository at commit `641414f0f7` (release 3.0.1), so they always install solution 3.0.1 and the
-3.0.1 Function. Don't use the *Deploy to Azure* button on the connector page: it always installs the latest
-Function from `master` (3.1.0, API v2).
-
-**a. Solution 3.0.1** (connector page, 9 rule templates, workbook):
-
-[![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FAzure%2FAzure-Sentinel%2F641414f0f786c0990a33c8052c89245af7a72895%2FSolutions%2FNordPass%2FPackage%2FmainTemplate.json)
-
-Fill in the form as for button 1.
-
-**b. Azure Function connector 3.0.1:**
-
-[![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FNordSecurity%2Fnordpass-azure-sentinel-dev%2Frefs%2Fheads%2Ftest-4.0.0%2FSolutions%2FNordPass%2FBaseline%2Fazuredeploy_function_3.0.1.json)
-
-API URL: `https://api-activities.<eu|us>.nordpass.com/activities/query` (v1, full path). Then create the rules from
-their templates (**Analytics** > **Rule templates**). Afterwards install 4.0.0 (button 1) into the **same** workspace.
+Both baselines are pinned to Microsoft's repository (3.1.0: commit `76ab84511d`, 3.0.1: release commit `641414f0f7`),
+so they install those versions even after 4.0.0 is published. Don't use the *Deploy to Azure* button on the old
+connector page: it always installs the latest Function from `master`.
 
 ## Notes
 

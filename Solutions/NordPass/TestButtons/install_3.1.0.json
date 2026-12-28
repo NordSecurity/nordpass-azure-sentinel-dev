@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "TEST ONLY: NordPass solution 3.1.0 + Azure Function connector 3.1.0."
+  },
+  "parameters": {
+    "workspace": {
+      "type": "string",
+      "metadata": {
+        "description": "Name of the Log Analytics workspace with Microsoft Sentinel, in this resource group."
+      }
+    },
+    "apiRegion": {
+      "type": "string",
+      "allowedValues": [
+        "eu",
+        "us"
+      ],
+      "metadata": {
+        "description": "Region of the NordPass API token: eu or us."
+      }
+    },
+    "apiToken": {
+      "type": "securestring",
+      "metadata": {
+        "description": "NordPass Activities API token."
+      }
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2022-09-01",
+      "name": "nordpass-solution-3.1.0",
+      "properties": {
+        "mode": "Incremental",
+        "templateLink": {
+          "uri": "https://raw.githubusercontent.com/Azure/Azure-Sentinel/76ab84511deffe45f1a49ead41b6563653fc5682/Solutions/NordPass/Package/mainTemplate.json"
+        },
+        "parameters": {
+          "workspace": {
+            "value": "[parameters('workspace')]"
+          },
+          "workspace-location": {
+            "value": "[reference(resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspace')), '2022-10-01', 'Full').location]"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2022-09-01",
+      "name": "nordpass-function-3.1.0",
+      "properties": {
+        "mode": "Incremental",
+        "templateLink": {
+          "uri": "https://raw.githubusercontent.com/NordSecurity/nordpass-azure-sentinel-dev/refs/heads/test-4.0.0/Solutions/NordPass/TestButtons/function_3.1.0.json"
+        },
+        "parameters": {
+          "workspaceName": {
+            "value": "[parameters('workspace')]"
+          },
+          "ApiURL": {
+            "value": "[concat('https://api-activities.', parameters('apiRegion'), '.nordpass.com/v2/activities/query')]"
+          },
+          "Token": {
+            "value": "[parameters('apiToken')]"
+          }
+        }
+      },
+      "dependsOn": [
+        "nordpass-solution-3.1.0"
+      ]
+    }
+  ]
+}
