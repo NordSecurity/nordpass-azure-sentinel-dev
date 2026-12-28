@@ -38,7 +38,8 @@ deployment. Use only for the scenario "upgrade from 3.0.x", in a separate worksp
 events arrive in `NordPassEventLogs_CL`. Then install 4.0.0 (button 1) into the **same** workspace and follow
 "Upgrading from version 3.x" in the customer guide.
 
-Both baselines are pinned to Microsoft's repository (3.1.0: commit `76ab84511d`, 3.0.1: release commit `641414f0f7`),
+Both baselines are pinned to Microsoft's repository (3.1.0: commit `76ab84511d`, 3.0.1: release commit `641414f0f7`; its
+Function uses the table and data collection rule templates from `f752f7db51`, because the 3.0.1 ones no longer deploy),
 so they install those versions even after 4.0.0 is published. Don't use the *Deploy to Azure* button on the old
 connector page: it always installs the latest Function from `master`.
 

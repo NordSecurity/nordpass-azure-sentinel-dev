@@ -22,7 +22,7 @@
     }
   },
   "variables": {
-    "baseUri": "https://raw.githubusercontent.com/Azure/Azure-Sentinel/641414f0f786c0990a33c8052c89245af7a72895/Solutions/NordPass/Data%20Connectors/deployment/",
+    "baseUri": "https://raw.githubusercontent.com/Azure/Azure-Sentinel/f752f7db51bcd7d2c5ee57ccdd05d464184d314a/Solutions/NordPass/Data%20Connectors/deployment/",
     "packageUri": "https://raw.githubusercontent.com/Azure/Azure-Sentinel/641414f0f786c0990a33c8052c89245af7a72895/Solutions/NordPass/Data%20Connectors/function.zip",
     "functionName": "NordPass",
     "appVersion": "3.0.1"
