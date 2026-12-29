@@ -16,8 +16,8 @@ token, and build the API URL themselves.
 
 [![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FNordSecurity%2Fnordpass-azure-sentinel-dev%2Frefs%2Fheads%2Ftest-4.0.0%2FSolutions%2FNordPass%2FTestButtons%2Finstall_4.0.0.json)
 
-Same as installing or updating from Content Hub: the *NordPass (Serverless)* and *[Deprecated] NordPass* connectors
-and 9 analytic rule templates (2.0.0). Then open **Data connectors** > **NordPass (Serverless)** > **Open connector
+Same as installing or updating from Content Hub: the *NordPass (Serverless)* connector and 9 analytic rule
+templates (2.0.0). Then open **Data connectors** > **NordPass (Serverless)** > **Open connector
 page**, select the region, enter the token and select **Connect**.
 
 ## 2. Baseline for the upgrade test: 3.1.0 (API v2)

@@ -56,15 +56,6 @@
     "dataConnectorTemplateNameConnections1": "[concat(parameters('workspace'),'-dc-',uniquestring(variables('_dataConnectorContentIdConnections1')))]",
     "dataCollectionEndpointId1": "[concat('/subscriptions/',parameters('subscription'),'/resourceGroups/',parameters('resourceGroupName'),'/providers/Microsoft.Insights/dataCollectionEndpoints/',parameters('workspace'))]",
     "blanks": "[replace('b', 'b', '')]",
-    "uiConfigId2": "NordPass",
-    "_uiConfigId2": "[variables('uiConfigId2')]",
-    "dataConnectorContentId2": "NordPass",
-    "_dataConnectorContentId2": "[variables('dataConnectorContentId2')]",
-    "dataConnectorId2": "[extensionResourceId(resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspace')), 'Microsoft.SecurityInsights/dataConnectors', variables('_dataConnectorContentId2'))]",
-    "_dataConnectorId2": "[variables('dataConnectorId2')]",
-    "dataConnectorTemplateSpecName2": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/',concat(parameters('workspace'),'-dc-',uniquestring(variables('_dataConnectorContentId2'))))]",
-    "dataConnectorVersion2": "2.0.0",
-    "_dataConnectorcontentProductId2": "[concat(take(variables('_solutionId'),50),'-','dc','-', uniqueString(concat(variables('_solutionId'),'-','DataConnector','-',variables('_dataConnectorContentId2'),'-', variables('dataConnectorVersion2'))))]",
     "analyticRuleObject1": {
       "analyticRuleVersion1": "2.0.0",
       "_analyticRulecontentId1": "e3f2b6c9-df0c-4b36-a376-bb2762e4dbdc",
@@ -783,266 +774,6 @@
     {
       "type": "Microsoft.OperationalInsights/workspaces/providers/contentTemplates",
       "apiVersion": "2023-04-01-preview",
-      "name": "[variables('dataConnectorTemplateSpecName2')]",
-      "location": "[parameters('workspace-location')]",
-      "dependsOn": [
-        "[extensionResourceId(resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspace')), 'Microsoft.SecurityInsights/contentPackages', variables('_solutionId'))]"
-      ],
-      "properties": {
-        "description": "NordPass data connector with template version 4.0.0",
-        "mainTemplate": {
-          "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
-          "contentVersion": "[variables('dataConnectorVersion2')]",
-          "parameters": {},
-          "variables": {},
-          "resources": [
-            {
-              "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/',variables('_dataConnectorContentId2'))]",
-              "apiVersion": "2021-03-01-preview",
-              "type": "Microsoft.OperationalInsights/workspaces/providers/dataConnectors",
-              "location": "[parameters('workspace-location')]",
-              "kind": "GenericUI",
-              "properties": {
-                "connectorUiConfig": {
-                  "id": "[variables('_uiConfigId2')]",
-                  "title": "[Deprecated] NordPass",
-                  "publisher": "NordPass",
-                  "descriptionMarkdown": "Integrating NordPass with Microsoft Sentinel SIEM via the API will allow you to automatically transfer Activity Log data from NordPass to Microsoft Sentinel and get real-time insights, such as item activity, all login attempts, and security notifications.\n\n<p><span style='color:red; font-weight:bold;'>NOTE</span>: This data connector is deprecated. Use the **NordPass (Serverless)** data connector instead.</p>",
-                  "graphQueries": [
-                    {
-                      "metricName": "Total data received",
-                      "legend": "NordPass",
-                      "baseQuery": "NordPassEventLogs_CL"
-                    }
-                  ],
-                  "sampleQueries": [
-                    {
-                      "description": "Top 10 Users",
-                      "query": "NordPassEventLogs_CL\n | summarize count() by user_email \n | top 10 by count_"
-                    }
-                  ],
-                  "dataTypes": [
-                    {
-                      "name": "NordPassEventLogs_CL",
-                      "lastDataReceivedQuery": "NordPassEventLogs_CL\n | summarize Time = max(TimeGenerated)"
-                    }
-                  ],
-                  "connectivityCriterias": [
-                    {
-                      "type": "IsConnectedQuery",
-                      "value": [
-                        "NordPassEventLogs_CL\n | summarize LastLogReceived = max(TimeGenerated)\n | project IsConnected = LastLogReceived > ago(7d)"
-                      ]
-                    }
-                  ],
-                  "availability": {
-                    "status": 1,
-                    "isPreview": false
-                  },
-                  "permissions": {
-                    "resourceProvider": [
-                      {
-                        "provider": "Microsoft.OperationalInsights/workspaces",
-                        "permissionsDisplayText": "read and write permissions on the workspace are required.",
-                        "providerDisplayName": "Workspace",
-                        "scope": "Workspace",
-                        "requiredPermissions": {
-                          "write": true,
-                          "read": true,
-                          "delete": true
-                        }
-                      }
-                    ],
-                    "customs": [
-                      {
-                        "description": "Ensure that the [resource group](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal#create-resource-groups) and the [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace?tabs=azure-portal) are created and located in the same region so you can deploy the Azure Functions."
-                      },
-                      {
-                        "description": "[Add Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/quickstart-onboard#enable-microsoft-sentinel-) to the created Log Analytics workspace."
-                      },
-                      {
-                        "description": "Generate a [Microsoft Sentinel API URL and token](https://www.google.com/url?q=https://support.nordpass.com/hc/en-us/articles/31972037289873&sa=D&source=docs&ust=1743770997230005&usg=AOvVaw16p0hstJ6OeBBoFdBKZRfr) in the NordPass Admin Panel to finish the Azure Functions integration. Please note that you’ll need the NordPass Enterprise account for that."
-                      },
-                      {
-                        "description": "**Important:** This connector uses Azure Functions to retrieve Activity Logs from NordPass into Microsoft Sentinel. This may result in additional data ingestion costs. For more information, refer to the Azure Functions pricing page."
-                      }
-                    ]
-                  },
-                  "instructionSteps": [
-                    {
-                      "description": "To proceed with the Microsoft Sentinel setup\n\n1. Click the **Deploy to Azure** button below. \n\n\t[![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://aka.ms/sentinel-Nordpass-azuredeploy)\n2. **Please note that after the successful deployment, the system pulls Activity Log data every 1 minute by default.**"
-                    }
-                  ],
-                  "metadata": {
-                    "id": "2ed97316-15c0-4439-a620-4bafbfc8f9c3",
-                    "version": "2.0.0",
-                    "kind": "dataConnector",
-                    "source": {
-                      "kind": "solution",
-                      "name": "NordPass"
-                    },
-                    "author": {
-                      "name": "Nord Security Inc."
-                    },
-                    "support": {
-                      "name": "NordPass",
-                      "tier": "Partner",
-                      "link": "https://support.nordpass.com/"
-                    }
-                  }
-                }
-              }
-            },
-            {
-              "type": "Microsoft.OperationalInsights/workspaces/providers/metadata",
-              "apiVersion": "2023-04-01-preview",
-              "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/',concat('DataConnector-', last(split(variables('_dataConnectorId2'),'/'))))]",
-              "properties": {
-                "parentId": "[extensionResourceId(resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspace')), 'Microsoft.SecurityInsights/dataConnectors', variables('_dataConnectorContentId2'))]",
-                "contentId": "[variables('_dataConnectorContentId2')]",
-                "kind": "DataConnector",
-                "version": "[variables('dataConnectorVersion2')]",
-                "source": {
-                  "kind": "Solution",
-                  "name": "NordPass",
-                  "sourceId": "[variables('_solutionId')]"
-                },
-                "author": {
-                  "name": "Nord Security Inc."
-                },
-                "support": {
-                  "name": "NordPass",
-                  "tier": "Partner",
-                  "link": "https://support.nordpass.com/"
-                }
-              }
-            }
-          ]
-        },
-        "packageKind": "Solution",
-        "packageVersion": "[variables('_solutionVersion')]",
-        "packageName": "[variables('_solutionName')]",
-        "packageId": "[variables('_solutionId')]",
-        "contentSchemaVersion": "3.0.0",
-        "contentId": "[variables('_dataConnectorContentId2')]",
-        "contentKind": "DataConnector",
-        "displayName": "[Deprecated] NordPass",
-        "contentProductId": "[variables('_dataConnectorcontentProductId2')]",
-        "id": "[variables('_dataConnectorcontentProductId2')]",
-        "version": "[variables('dataConnectorVersion2')]"
-      }
-    },
-    {
-      "type": "Microsoft.OperationalInsights/workspaces/providers/metadata",
-      "apiVersion": "2023-04-01-preview",
-      "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/',concat('DataConnector-', last(split(variables('_dataConnectorId2'),'/'))))]",
-      "dependsOn": [
-        "[variables('_dataConnectorId2')]"
-      ],
-      "location": "[parameters('workspace-location')]",
-      "properties": {
-        "parentId": "[extensionResourceId(resourceId('Microsoft.OperationalInsights/workspaces', parameters('workspace')), 'Microsoft.SecurityInsights/dataConnectors', variables('_dataConnectorContentId2'))]",
-        "contentId": "[variables('_dataConnectorContentId2')]",
-        "kind": "DataConnector",
-        "version": "[variables('dataConnectorVersion2')]",
-        "source": {
-          "kind": "Solution",
-          "name": "NordPass",
-          "sourceId": "[variables('_solutionId')]"
-        },
-        "author": {
-          "name": "Nord Security Inc."
-        },
-        "support": {
-          "name": "NordPass",
-          "tier": "Partner",
-          "link": "https://support.nordpass.com/"
-        }
-      }
-    },
-    {
-      "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/',variables('_dataConnectorContentId2'))]",
-      "apiVersion": "2021-03-01-preview",
-      "type": "Microsoft.OperationalInsights/workspaces/providers/dataConnectors",
-      "location": "[parameters('workspace-location')]",
-      "kind": "GenericUI",
-      "properties": {
-        "connectorUiConfig": {
-          "title": "[Deprecated] NordPass",
-          "publisher": "NordPass",
-          "descriptionMarkdown": "Integrating NordPass with Microsoft Sentinel SIEM via the API will allow you to automatically transfer Activity Log data from NordPass to Microsoft Sentinel and get real-time insights, such as item activity, all login attempts, and security notifications.\n\n<p><span style='color:red; font-weight:bold;'>NOTE</span>: This data connector is deprecated. Use the **NordPass (Serverless)** data connector instead.</p>",
-          "graphQueries": [
-            {
-              "metricName": "Total data received",
-              "legend": "NordPass",
-              "baseQuery": "NordPassEventLogs_CL"
-            }
-          ],
-          "dataTypes": [
-            {
-              "name": "NordPassEventLogs_CL",
-              "lastDataReceivedQuery": "NordPassEventLogs_CL\n | summarize Time = max(TimeGenerated)"
-            }
-          ],
-          "connectivityCriterias": [
-            {
-              "type": "IsConnectedQuery",
-              "value": [
-                "NordPassEventLogs_CL\n | summarize LastLogReceived = max(TimeGenerated)\n | project IsConnected = LastLogReceived > ago(7d)"
-              ]
-            }
-          ],
-          "sampleQueries": [
-            {
-              "description": "Top 10 Users",
-              "query": "NordPassEventLogs_CL\n | summarize count() by user_email \n | top 10 by count_"
-            }
-          ],
-          "availability": {
-            "status": 1,
-            "isPreview": false
-          },
-          "permissions": {
-            "resourceProvider": [
-              {
-                "provider": "Microsoft.OperationalInsights/workspaces",
-                "permissionsDisplayText": "read and write permissions on the workspace are required.",
-                "providerDisplayName": "Workspace",
-                "scope": "Workspace",
-                "requiredPermissions": {
-                  "write": true,
-                  "read": true,
-                  "delete": true
-                }
-              }
-            ],
-            "customs": [
-              {
-                "description": "Ensure that the [resource group](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal#create-resource-groups) and the [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace?tabs=azure-portal) are created and located in the same region so you can deploy the Azure Functions."
-              },
-              {
-                "description": "[Add Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/quickstart-onboard#enable-microsoft-sentinel-) to the created Log Analytics workspace."
-              },
-              {
-                "description": "Generate a [Microsoft Sentinel API URL and token](https://www.google.com/url?q=https://support.nordpass.com/hc/en-us/articles/31972037289873&sa=D&source=docs&ust=1743770997230005&usg=AOvVaw16p0hstJ6OeBBoFdBKZRfr) in the NordPass Admin Panel to finish the Azure Functions integration. Please note that you’ll need the NordPass Enterprise account for that."
-              },
-              {
-                "description": "**Important:** This connector uses Azure Functions to retrieve Activity Logs from NordPass into Microsoft Sentinel. This may result in additional data ingestion costs. For more information, refer to the Azure Functions pricing page."
-              }
-            ]
-          },
-          "instructionSteps": [
-            {
-              "description": "To proceed with the Microsoft Sentinel setup\n\n1. Click the **Deploy to Azure** button below. \n\n\t[![Deploy To Azure](https://aka.ms/deploytoazurebutton)](https://aka.ms/sentinel-Nordpass-azuredeploy)\n2. **Please note that after the successful deployment, the system pulls Activity Log data every 1 minute by default.**"
-            }
-          ],
-          "id": "[variables('_uiConfigId2')]"
-        }
-      }
-    },
-    {
-      "type": "Microsoft.OperationalInsights/workspaces/providers/contentTemplates",
-      "apiVersion": "2023-04-01-preview",
       "name": "[variables('analyticRuleObject1').analyticRuleTemplateSpecName1]",
       "location": "[parameters('workspace-location')]",
       "dependsOn": [
@@ -1077,10 +808,10 @@
                 "status": "Available",
                 "requiredDataConnectors": [
                   {
+                    "connectorId": "NordPassCCF",
                     "dataTypes": [
                       "NordPassActivityLogs_CL"
-                    ],
-                    "connectorId": "NordPassCCF"
+                    ]
                   }
                 ],
                 "tactics": [
@@ -1091,13 +822,13 @@
                 ],
                 "entityMappings": [
                   {
-                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
                         "identifier": "MailboxPrimaryAddress",
                         "columnName": "TargetEmail"
                       }
-                    ]
+                    ],
+                    "entityType": "Mailbox"
                   }
                 ],
                 "incidentConfiguration": {
@@ -1182,10 +913,10 @@
                 "status": "Available",
                 "requiredDataConnectors": [
                   {
+                    "connectorId": "NordPassCCF",
                     "dataTypes": [
                       "NordPassActivityLogs_CL"
-                    ],
-                    "connectorId": "NordPassCCF"
+                    ]
                   }
                 ],
                 "tactics": [
@@ -1196,13 +927,13 @@
                 ],
                 "entityMappings": [
                   {
-                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
                         "identifier": "MailboxPrimaryAddress",
                         "columnName": "TargetEmail"
                       }
-                    ]
+                    ],
+                    "entityType": "Mailbox"
                   }
                 ],
                 "incidentConfiguration": {
@@ -1287,10 +1018,10 @@
                 "status": "Available",
                 "requiredDataConnectors": [
                   {
+                    "connectorId": "NordPassCCF",
                     "dataTypes": [
                       "NordPassActivityLogs_CL"
-                    ],
-                    "connectorId": "NordPassCCF"
+                    ]
                   }
                 ],
                 "tactics": [
@@ -1303,18 +1034,18 @@
                 ],
                 "entityMappings": [
                   {
-                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
                         "identifier": "MailboxPrimaryAddress",
                         "columnName": "user_email"
                       }
-                    ]
+                    ],
+                    "entityType": "Mailbox"
                   }
                 ],
                 "customDetails": {
-                  "ItemCount": "total_items",
-                  "User": "user_email"
+                  "User": "user_email",
+                  "ItemCount": "total_items"
                 },
                 "incidentConfiguration": {
                   "createIncident": false
@@ -1398,10 +1129,10 @@
                 "status": "Available",
                 "requiredDataConnectors": [
                   {
+                    "connectorId": "NordPassCCF",
                     "dataTypes": [
                       "NordPassActivityLogs_CL"
-                    ],
-                    "connectorId": "NordPassCCF"
+                    ]
                   }
                 ],
                 "tactics": [
@@ -1412,13 +1143,13 @@
                 ],
                 "entityMappings": [
                   {
-                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
                         "identifier": "MailboxPrimaryAddress",
                         "columnName": "TargetEmail"
                       }
-                    ]
+                    ],
+                    "entityType": "Mailbox"
                   }
                 ],
                 "incidentConfiguration": {
@@ -1503,10 +1234,10 @@
                 "status": "Available",
                 "requiredDataConnectors": [
                   {
+                    "connectorId": "NordPassCCF",
                     "dataTypes": [
                       "NordPassActivityLogs_CL"
-                    ],
-                    "connectorId": "NordPassCCF"
+                    ]
                   }
                 ],
                 "tactics": [
@@ -1517,13 +1248,13 @@
                 ],
                 "entityMappings": [
                   {
-                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
                         "identifier": "MailboxPrimaryAddress",
                         "columnName": "TargetEmail"
                       }
-                    ]
+                    ],
+                    "entityType": "Mailbox"
                   }
                 ],
                 "incidentConfiguration": {
@@ -1608,10 +1339,10 @@
                 "status": "Available",
                 "requiredDataConnectors": [
                   {
+                    "connectorId": "NordPassCCF",
                     "dataTypes": [
                       "NordPassActivityLogs_CL"
-                    ],
-                    "connectorId": "NordPassCCF"
+                    ]
                   }
                 ],
                 "tactics": [
@@ -1622,13 +1353,13 @@
                 ],
                 "entityMappings": [
                   {
-                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
                         "identifier": "MailboxPrimaryAddress",
                         "columnName": "TargetEmail"
                       }
-                    ]
+                    ],
+                    "entityType": "Mailbox"
                   }
                 ],
                 "incidentConfiguration": {
@@ -1713,10 +1444,10 @@
                 "status": "Available",
                 "requiredDataConnectors": [
                   {
+                    "connectorId": "NordPassCCF",
                     "dataTypes": [
                       "NordPassActivityLogs_CL"
-                    ],
-                    "connectorId": "NordPassCCF"
+                    ]
                   }
                 ],
                 "tactics": [
@@ -1727,13 +1458,13 @@
                 ],
                 "entityMappings": [
                   {
-                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
                         "identifier": "MailboxPrimaryAddress",
                         "columnName": "TargetEmail"
                       }
-                    ]
+                    ],
+                    "entityType": "Mailbox"
                   }
                 ],
                 "incidentConfiguration": {
@@ -1818,10 +1549,10 @@
                 "status": "Available",
                 "requiredDataConnectors": [
                   {
+                    "connectorId": "NordPassCCF",
                     "dataTypes": [
                       "NordPassActivityLogs_CL"
-                    ],
-                    "connectorId": "NordPassCCF"
+                    ]
                   }
                 ],
                 "tactics": [
@@ -1836,22 +1567,22 @@
                 ],
                 "entityMappings": [
                   {
-                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
                         "identifier": "MailboxPrimaryAddress",
                         "columnName": "TargetEmail"
                       }
-                    ]
+                    ],
+                    "entityType": "Mailbox"
                   },
                   {
-                    "entityType": "IP",
                     "fieldMappings": [
                       {
                         "identifier": "Address",
                         "columnName": "IPAddress"
                       }
-                    ]
+                    ],
+                    "entityType": "IP"
                   }
                 ],
                 "customDetails": {
@@ -1939,10 +1670,10 @@
                 "status": "Available",
                 "requiredDataConnectors": [
                   {
+                    "connectorId": "NordPassCCF",
                     "dataTypes": [
                       "NordPassActivityLogs_CL"
-                    ],
-                    "connectorId": "NordPassCCF"
+                    ]
                   }
                 ],
                 "tactics": [
@@ -1953,13 +1684,13 @@
                 ],
                 "entityMappings": [
                   {
-                    "entityType": "Mailbox",
                     "fieldMappings": [
                       {
                         "identifier": "MailboxPrimaryAddress",
                         "columnName": "TargetEmail"
                       }
-                    ]
+                    ],
+                    "entityType": "Mailbox"
                   }
                 ],
                 "incidentConfiguration": {
@@ -2017,7 +1748,7 @@
         "contentSchemaVersion": "3.0.0",
         "displayName": "NordPass",
         "publisherDisplayName": "NordPass",
-        "descriptionHtml": "<p><strong>Note:</strong> Please refer to the following before installing the solution:</p>\n<p>• Review the solution <a href=\"https://github.com/Azure/Azure-Sentinel/tree/master/Solutions/NordPass/ReleaseNotes.md\">Release Notes</a></p>\n<p>• There may be <a href=\"https://aka.ms/sentinelsolutionsknownissues\">known issues</a> pertaining to this Solution, please refer to them before installing.</p>\n<p>NordPass for Microsoft Sentinel enables you to automatically transfer Activity Log data from NordPass to Microsoft Sentinel and get real-time insights such as item activity, all login attempts, and security notifications. This allows you to stay informed by setting any needed alerts by your organization to monitor these security events.</p>\n<p><strong>Data Connectors:</strong> 2, <strong>Analytic Rules:</strong> 9</p>\n<p><a href=\"https://aka.ms/azuresentinel\">Learn more about Microsoft Sentinel</a> | <a href=\"https://aka.ms/azuresentinelsolutionsdoc\">Learn more about Solutions</a></p>\n",
+        "descriptionHtml": "<p><strong>Note:</strong> Please refer to the following before installing the solution:</p>\n<p>• Review the solution <a href=\"https://github.com/Azure/Azure-Sentinel/tree/master/Solutions/NordPass/ReleaseNotes.md\">Release Notes</a></p>\n<p>• There may be <a href=\"https://aka.ms/sentinelsolutionsknownissues\">known issues</a> pertaining to this Solution, please refer to them before installing.</p>\n<p>NordPass for Microsoft Sentinel enables you to automatically transfer Activity Log data from NordPass to Microsoft Sentinel and get real-time insights such as item activity, all login attempts, and security notifications. This allows you to stay informed by setting any needed alerts by your organization to monitor these security events.</p>\n<p><strong>Data Connectors:</strong> 1, <strong>Analytic Rules:</strong> 9</p>\n<p><a href=\"https://aka.ms/azuresentinel\">Learn more about Microsoft Sentinel</a> | <a href=\"https://aka.ms/azuresentinelsolutionsdoc\">Learn more about Solutions</a></p>\n",
         "contentKind": "Solution",
         "contentProductId": "[variables('_solutioncontentProductId')]",
         "id": "[variables('_solutioncontentProductId')]",
@@ -2044,11 +1775,6 @@
               "kind": "DataConnector",
               "contentId": "[variables('_dataConnectorContentIdConnections1')]",
               "version": "[variables('dataConnectorCCPVersion')]"
-            },
-            {
-              "kind": "DataConnector",
-              "contentId": "[variables('_dataConnectorContentId2')]",
-              "version": "[variables('dataConnectorVersion2')]"
             },
             {
               "kind": "AnalyticsRule",
